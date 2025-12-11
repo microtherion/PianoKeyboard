@@ -22,7 +22,7 @@ public struct ClassicStyle: KeyboardStyle {
         sfKeyWidthMultiplier: CGFloat = 0.65,
         sfKeyHeightMultiplier: CGFloat = 0.60,
         sfKeyInsetMultiplier: CGFloat = 0.15,
-        cornerRadiusMultiplier: CGFloat = 0.008,
+        cornerRadiusMultiplier: CGFloat = 0.16,
         naturalKeySpace: CGFloat = 3,
         labelFont: Font = .title3.bold(),
         labelColor: Color = .gray,
@@ -62,8 +62,8 @@ public struct ClassicStyle: KeyboardStyle {
             let yg = geometry.frame(in: .global).origin.y
 
             // Natural keys
-            let cornerRadius = width * cornerRadiusMultiplier
             let naturalWidth = naturalKeyWidth(width, naturalKeyCount: viewModel.naturalKeyCount, space: naturalKeySpace)
+            let cornerRadius = naturalWidth * cornerRadiusMultiplier
             let naturalXIncr = naturalWidth + naturalKeySpace
             var xpos: CGFloat = 0.0
 
@@ -135,7 +135,7 @@ public struct ClassicStyle: KeyboardStyle {
                     Color(red: 0.3, green: 0.3, blue: 0.3),
                     sharpFlatColor(key.touchDown),
                 ])
-                
+
                 context.fill(pathInset, with: .linearGradient(
                     gradientInset,
                     startPoint: CGPoint(x: rect.width / 2.0, y: 0),
