@@ -13,14 +13,16 @@ public protocol PianoKeyboardDelegate: AnyObject {
 }
 
 public class PianoKeyboardViewModel: ObservableObject {
-    
+
     @Published public var keys: [PianoKeyViewModel] = []
     @Published public var keysPressed: [String] = []
     @Published public var latch = false {
         didSet { reset() }
     }
 
-    private let noteOffset: Int
+    public var noteOffset: Int {
+        didSet { configureKeys() }
+    }
     public var keyRects: [CGRect] = []
     public weak var delegate: PianoKeyboardDelegate?
     public var numberOfKeys = 18 {
@@ -36,7 +38,6 @@ public class PianoKeyboardViewModel: ObservableObject {
 
     public init(noteOffset: Int = 60) {
         self.noteOffset = noteOffset
-        configureKeys()
     }
 
     func naturalKeyWidth(_ width: CGFloat, space: CGFloat) -> CGFloat {
